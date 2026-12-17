@@ -24,3 +24,12 @@ The environment setup and simulation verification went smoothly. Writing the aut
 - **Noise Observation**: The acceleration data is extremely noisy (standard deviation of 28.72) because differentiating twice (`np.gradient`) magnifies small measurement errors and noise from the position data.
 - **Integration Result**: Integrating the noisy acceleration back up to velocity and position successfully suppresses the noise, recovering the original position within about 0.78 meters of the largest difference.
 
+
+## PW3
+- Causal inference and experimental/observational data analysis workflow completed and pushed to `PW3/`.
+
+## PW4
+- Supervised (Linear & Polynomial Regression, KNN, Decision Tree, threshold/importance analysis, physics bonus) and unsupervised (raw/scaled PCA, K-Means, cultivar agreement) ML workflows automated with Snakemake in `PW4/`.
+
+## PW5
+- Three-channel seismic signal processing (`fft`, `fftfreq`, `ifft`, band-pass filtering, envelope, arrival detection $t_P, t_S$, distance $R$, spectrogram, PGV & magnitude $M$) for `seismogram_A.csv` ($R \approx 306.13\text{ km}$, $M \approx 6.664$) and `seismogram_B.csv` ($R \approx 156.07\text{ km}$, $M \approx 5.364$) automated with `analyse.py`, `report.py`, and `Snakefile` in `PW5/`.
