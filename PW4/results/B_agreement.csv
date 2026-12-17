@@ -1,0 +1,4 @@
+version,agreement
+"scaled_data (Z, 13 features)",0.9663
+"raw_unscaled_data (X, 13 features)",0.7022
+scaled_pc1_pc2 (2 components),0.9663

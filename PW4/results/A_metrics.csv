@@ -1,0 +1,3 @@
+model,TP,FP,FN,TN,accuracy,precision,recall,f1
+KNN(K=7),54,15,18,114,0.8358,0.7826,0.75,0.766
+Tree(depth=5),58,17,14,112,0.8458,0.7733,0.8056,0.7891
