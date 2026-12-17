@@ -1,1 +1,12 @@
-# PW3
+# Practical Work 3 — Data, Distributions, Testing, and Causation
+
+## Session 1: Heart Disease Dataset (`heart.csv`)
+- **Dataset:** Cleveland Heart Disease dataset (`303` rows, `14` columns; source: UCI / Kaggle `ritwikb3/heart-disease-cleveland`).
+- **Continuous variables (`age`, `chol`, `trestbps`, `thalach`):** Visualized via 4-panel histograms (`session1_distributions.png`) and Q-Q plots (`session1_qq.png`), and tested with Shapiro-Wilk ($\alpha = 0.05$).
+- **Normality verdicts & reasoning:** Because Shapiro-Wilk rejects normality ($p < 0.05$) for these continuous columns in this sample (`age`: $W=0.9865, p=0.0061$; `chol`: $W=0.9473, p=5.91\times 10^{-9}$; `trestbps`: $W=0.9665, p=1.80\times 10^{-6}$; `thalach`: $W=0.9765, p=7.00\times 10^{-5}$) and Q-Q plots show tail/skew deviations, non-parametric methods (Mann-Whitney U / Spearman) are prioritized alongside parametric checks for robustness.
+
+## Session 2: Conclusions & Confounding
+- **Max heart rate (`thalach`) by `target`:** Patients with heart disease (`target=1`, $n=139$) have a lower mean `thalach` ($139.26 \pm 1.92\text{ SE}$) than healthy individuals (`target=0`, $n=164$, $158.38 \pm 1.50\text{ SE}$). Both Welch's t-test ($t=-7.8579, p=9.11\times 10^{-14}$) and Mann-Whitney U ($U=5806.5, p=1.86\times 10^{-13}$) show a highly significant difference, matching the non-overlapping error-bar plot (`task4_thalach_groups.png`).
+- **Age vs `thalach`:** Moderate negative association (`task5_age_thalach.png`): Pearson $r = -0.3938$ ($p = 1.11\times 10^{-12}$) and Spearman $\rho = -0.3916$ ($p = 1.51\times 10^{-12}$), meaning maximum heart rate tends to decrease with age.
+- **Chemical exposure confounder (`chemicals_cancer.csv`, $n=1000$):** Naively, `cadmium` shows a strong positive correlation with `malignancy` ($r=0.8800, \rho=0.8849$) while `benzene` looks weaker ($r=0.3847, \rho=0.3765$). However, `pollution_index` strongly correlates with both `malignancy` ($r=0.8951$) and `cadmium`, acting as a confounder. Restricting to a narrow band (`45 < pollution_index < 55`, $n=94$) makes the `cadmium` association vanish ($r=-0.0400, p=0.7016$), whereas `benzene` remains strongly positively associated with `malignancy` ($r=0.6579, p=5.85\times 10^{-13}$) (`task7_confounder_check.png`). Thus **benzene** is the true driver, while **cadmium** appears associated largely through shared confounding.
+- **Bonus (Category entropy):** `target` has entropy $0.9951\text{ bits}$ (nearly balanced: $54.1\%$ vs $45.9\%$), while `sex` has lower entropy $0.9045\text{ bits}$ ($68.0\%$ vs $32.0\%$), making `sex` slightly more predictable.
