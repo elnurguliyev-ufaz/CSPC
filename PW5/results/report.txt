@@ -1,0 +1,6 @@
+PW5 Seismic Event Report
+========================
+seismogram_A.csv: tP=108.42 s, tS=144.08 s, dt=35.66 s, R=306.13 km, origin_time=59.04 s, PGV=1.510491 cm/s, M=6.664
+seismogram_B.csv: tP=84.25 s, tS=102.43 s, dt=18.18 s, R=156.07 km, origin_time=59.08 s, PGV=0.571129 cm/s, M=5.364
+Closer earthquake: seismogram_B.csv (R=156.07 km)
+Stronger earthquake: seismogram_A.csv (M=6.664)

@@ -1,0 +1,3 @@
+event,tP_s,tS_s,dt_s,R_km,origin_time_s,PGV_cms,M
+seismogram_A.csv,108.42,144.08,35.66,306.13,59.04,1.510491,6.664
+seismogram_B.csv,84.25,102.43,18.18,156.07,59.08,0.571129,5.364
